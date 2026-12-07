@@ -119,7 +119,7 @@
             <form id="uploadForm" class="space-y-4">
               <div>
                 <label class="block text-xs font-semibold text-slate-600 mb-1">Upload Product / Promo Image *</label>
-                <input id="productImageInput" type="file" accept="image/*" required
+                <input id="productImageInput" type="file" accept="image/*" multiple required
                   class="w-full text-xs border rounded-lg p-2 file:mr-3 file:py-1.5 file:px-3 file:rounded file:border-0 file:bg-emerald-100 file:text-emerald-800 file:font-semibold" />
               </div>
               <div>
@@ -305,14 +305,24 @@
           return;
         }
         gallery.innerHTML = currentUser.uploads.map(function (item, idx) {
-          return '<div data-idx="' + idx + '" class="upload-card flex gap-3 p-3 border rounded-xl hover:bg-emerald-50 cursor-pointer items-center">' +
-            '<img src="' + item.image + '" class="w-16 h-16 object-cover rounded-lg border flex-shrink-0" />' +
-            '<div class="min-w-0 flex-1">' +
-            '<p class="font-bold text-sm text-emerald-900 truncate">' + item.title + '</p>' +
-            '<p class="text-xs text-slate-500">' + (item.price || 'Standard Offer') + ' • ' + item.date + '</p>' +
-            '<p class="text-xs text-slate-600 truncate mt-0.5">' + item.notes + '</p>' +
-            '</div></div>';
-        }).join('');
+      var imgs = (item.images && item.images.length)
+        ? item.images
+        : (item.image ? [item.image] : []);
+
+      var thumbsHtml = '<div class="flex flex-wrap gap-1.5 flex-shrink-0">' +
+        imgs.map(function (src) {
+          return '<img src="' + src + '" class="w-14 h-14 object-cover rounded-lg border" />';
+        }).join('') +
+        '</div>';
+
+      return '<div data-idx="' + idx + '" class="upload-card flex gap-3 p-3 border rounded-xl">' +
+        thumbsHtml +
+        '<div class="min-w-0 flex-1">' +
+        '<p class="font-bold text-sm text-emerald-900 truncate">' + item.title + '</p>' +
+        '<p class="text-xs text-slate-500">' + (item.price || 'Standard Offer') + ' • ' + item.budget + '</p>' +
+        '<p class="text-xs text-slate-600 truncate mt-0.5">' + item.notes + '</p>' +
+        '</div></div>';
+    }).join('');
 
         document.querySelectorAll('.upload-card').forEach(function (card) {
           card.addEventListener('click', function () {
@@ -419,23 +429,33 @@
       });
 
       // Handle Product Upload + AI Generation
-      document.getElementById('uploadForm').addEventListener('submit', function (e) {
+      document.getElementById('uploadForm').addEventListener('submit',async function (e) {
         e.preventDefault();
         var fileInput = document.getElementById('productImageInput');
-        if (!fileInput.files || !fileInput.files[0]) return;
+        if (!fileInput.files || fileInput.files.length === 0) return;
 
-        var btn = document.getElementById('uploadSubmitBtn');
-        btn.disabled = true;
-        btn.textContent = 'Uploading & Generating Plan...';
+  var btn = document.getElementById('uploadSubmitBtn');
+  btn.disabled = true;
+  btn.textContent = 'Uploading & Generating Plan...';
 
-        var reader = new FileReader();
-        reader.onload = async function (event) {
-          var imageDataUrl = event.target.result;
-          var title = document.getElementById('prodTitle').value.trim();
-          var price = document.getElementById('prodPrice').value.trim();
-          var budget = document.getElementById('prodBudget').value.trim() || '₹2,000/week';
-          var notes = document.getElementById('prodNotes').value.trim();
-          var apiKey = document.getElementById('apiKeyInput').value.trim();
+  var files = Array.from(fileInput.files).slice(0, 4); // up to 4 images
+  var imageDataUrls = await Promise.all(
+    files.map(function (file) {
+      return new Promise(function (resolve, reject) {
+        var r = new FileReader();
+        r.onload = function (ev) { resolve(ev.target.result); };
+        r.onerror = reject;
+        r.readAsDataURL(file);
+      });
+    })
+  );
+
+  var imageDataUrl = imageDataUrls[0]; // keeps primary image compatibility
+  var title = document.getElementById('prodTitle').value.trim();
+  var price = document.getElementById('prodPrice').value.trim();
+  var budget = document.getElementById('prodBudget').value.trim() || '₹2,000/week';
+  var notes = document.getElementById('prodNotes').value.trim();
+  var apiKey = document.getElementById('apiKeyInput').value.trim();
 
           var plan = {
             captions: [
@@ -480,6 +500,7 @@
             budget: budget,
             notes: notes,
             image: imageDataUrl,
+            images:imageDataUrls;
             date: new Date().toLocaleDateString(),
             plan: plan
           };
@@ -496,8 +517,7 @@
           renderPlan(newUpload);
           showTab('ai');
         };
-        reader.readAsDataURL(fileInput.files[0]);
-      });
+        
 
       document.querySelectorAll('.tab-btn').forEach(function (btn) {
         btn.addEventListener('click', function () { showTab(btn.getAttribute('data-tab')); });
