@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MarketMate AI – Small Business Marketing Platform</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-100 text-slate-800 font-sans min-h-screen">
+
+  <!-- TOP HEADER -->
+  <header class="bg-emerald-900 text-white shadow">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <h1 class="text-xl font-bold tracking-tight">MarketMate AI</h1>
+        <p class="text-xs text-emerald-200">Smart Marketing Assistant for Small Businesses</p>
+      </div>
+      <div id="userHeaderControls" class="hidden flex flex-wrap items-center gap-3">
+        <span id="welcomeBadge" class="text-xs bg-emerald-800 px-3 py-1.5 rounded-full border border-emerald-600"></span>
+        <button id="printBtn" type="button" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold px-3 py-1.5 rounded cursor-pointer">
+          🖨️ Export Plan
+        </button>
+        <button id="logoutBtn" type="button" class="bg-rose-600 hover:bg-rose-500 text-white text-xs font-semibold px-3 py-1.5 rounded cursor-pointer">
+          Logout
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- VIEW 1: MANUAL USER REGISTRATION & LOGIN SCREEN -->
+  <section id="authSection" class="max-w-md mx-auto mt-10 bg-white p-8 rounded-2xl shadow-md border">
+    <div class="flex gap-2 mb-6 bg-slate-100 p-1 rounded-lg">
+      <button id="showRegisterBtn" type="button" class="w-1/2 py-2 text-sm font-semibold rounded-md bg-emerald-700 text-white cursor-pointer">
+        Register Business
+      </button>
+      <button id="showLoginBtn" type="button" class="w-1/2 py-2 text-sm font-semibold rounded-md text-slate-600 cursor-pointer">
+        Login
+      </button>
+    </div>
+
+    <!-- Register Form -->
+    <form id="registerForm" class="space-y-4">
+      <h2 class="text-lg font-bold text-emerald-900">Create Your Business Account</h2>
+      <div>
+        <label class="block text-xs font-semibold text-slate-600 mb-1">Owner Full Name *</label>
+        <input id="regOwner" type="text" required placeholder="e.g., Rahul Sharma" class="w-full border rounded-lg p-2.5 text-sm" />
+      </div>
+      <div>
+        <label class="block text-xs font-semibold text-slate-600 mb-1">Business Name *</label>
+        <input id="regBizName" type="text" required placeholder="e.g., Aroma Coffee House" class="w-full border rounded-lg p-2.5 text-sm" />
+      </div>
+      <div>
+        <label class="block text-xs font-semibold text-slate-600 mb-1">Business Category *</label>
+        <select id="regCategory" class="w-full border rounded-lg p-2.5 text-sm">
+          <option value="Café / Restaurant">Café / Restaurant</option>
+          <option value="Local Retail Shop">Local Retail Shop</option>
+          <option value="Home-Based Bakery">Home-Based Bakery</option>
+          <option value="Salon & Wellness">Salon & Wellness</option>
+          <option value="Clothing & Boutique">Clothing & Boutique</option>
+        </select>
+      </div>
+      <div>
+        <label class="block text-xs font-semibold text-slate-600 mb-1">Email Address *</label>
+        <input id="regEmail" type="email" required placeholder="owner@business.com" class="w-full border rounded-lg p-2.5 text-sm" />
+      </div>
+      <div>
+        <label class="block text-xs font-semibold text-slate-600 mb-1">Create Password *</label>
+        <input id="regPassword" type="password" required placeholder="••••••••" class="w-full border rounded-lg p-2.5 text-sm" />
+      </div>
+      <button type="submit" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-semibold py-2.5 rounded-lg text-sm shadow cursor-pointer">
+        Create Account & Enter Dashboard
+      </button>
+    </form>
+
+    <!-- Login Form -->
+    <form id="loginForm" class="hidden space-y-4">
+      <h2 class="text-lg font-bold text-emerald-900">Welcome Back</h2>
+      <div>
+        <label class="block text-xs font-semibold text-slate-600 mb-1">Email Address</label>
+        <input id="loginEmail" type="email" required placeholder="owner@business.com" class="w-full border rounded-lg p-2.5 text-sm" />
+      </div>
+      <div>
+        <label class="block text-xs font-semibold text-slate-600 mb-1">Password</label>
+        <input id="loginPassword" type="password" required placeholder="••••••••" class="w-full border rounded-lg p-2.5 text-sm" />
+      </div>
+      <button type="submit" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-semibold py-2.5 rounded-lg text-sm shadow cursor-pointer">
+        Login to Dashboard
+      </button>
+    </form>
+
+    <p id="authError" class="text-xs text-rose-600 mt-3 text-center"></p>
+  </section>
+
+  <!-- VIEW 2: MAIN LOGGED-IN DASHBOARD -->
+  <div id="dashboardSection" class="hidden">
+
+    <!-- Navigation Tabs -->
+    <nav class="bg-white border-b sticky top-0 z-10">
+      <div class="max-w-6xl mx-auto px-4 flex gap-2 overflow-x-auto py-2.5 text-sm font-medium">
+        <button type="button" data-tab="upload" id="tab-upload" class="tab-btn bg-emerald-700 text-white px-4 py-2 rounded-lg cursor-pointer">1. Upload Product & Content</button>
+        <button type="button" data-tab="ai" id="tab-ai" class="tab-btn bg-slate-100 text-slate-700 px-4 py-2 rounded-lg cursor-pointer">2. AI Captions & Offers</button>
+        <button type="button" data-tab="campaign" id="tab-campaign" class="tab-btn bg-slate-100 text-slate-700 px-4 py-2 rounded-lg cursor-pointer">3. Campaign & Audience</button>
+        <button type="button" data-tab="analytics" id="tab-analytics" class="tab-btn bg-slate-100 text-slate-700 px-4 py-2 rounded-lg cursor-pointer">4. Analytics & Tips</button>
+        <button type="button" data-tab="business" id="tab-business" class="tab-btn bg-slate-100 text-slate-700 px-4 py-2 rounded-lg cursor-pointer">5. Business Model</button>
+      </div>
+    </nav>
+
+    <main class="max-w-6xl mx-auto px-4 py-6 space-y-6">
+
+      <!-- TAB 1: UPLOAD CONTENT & GENERATE -->
+      <section id="sec-upload" class="tab-sec space-y-6">
+        <div class="grid md:grid-cols-2 gap-6">
+
+          <!-- Upload Form -->
+          <div class="bg-white p-6 rounded-xl shadow-sm border">
+            <h2 class="text-lg font-bold text-emerald-900 mb-1">Upload Product & Marketing Details</h2>
+            <p class="text-xs text-slate-500 mb-4">Upload a product photo, enter details, and generate a tailored marketing campaign.</p>
+
+            <form id="uploadForm" class="space-y-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Upload Product / Promo Image *</label>
+                <input id="productImageInput" type="file" accept="image/*" required
+                  class="w-full text-xs border rounded-lg p-2 file:mr-3 file:py-1.5 file:px-3 file:rounded file:border-0 file:bg-emerald-100 file:text-emerald-800 file:font-semibold" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Product / Service Name *</label>
+                <input id="prodTitle" type="text" required placeholder="e.g., Belgian Chocolate Truffle Cake" class="w-full border rounded-lg p-2.5 text-sm" />
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-600 mb-1">Price / Offer</label>
+                  <input id="prodPrice" type="text" placeholder="e.g., ₹499 (15% Off)" class="w-full border rounded-lg p-2.5 text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-600 mb-1">Marketing Budget</label>
+                  <input id="prodBudget" type="text" placeholder="e.g., ₹2,000 / week" class="w-full border rounded-lg p-2.5 text-sm" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Your Custom Notes / Marketing Goal *</label>
+                <textarea id="prodNotes" rows="2" required placeholder="e.g., Promote weekend pre-orders for birthday celebrations in our area"
+                  class="w-full border rounded-lg p-2.5 text-sm"></textarea>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Optional: Gemini API Key (for live AI generation)</label>
+                <input id="apiKeyInput" type="password" placeholder="AIza..." class="w-full border rounded-lg p-2 text-xs" />
+              </div>
+              <button id="uploadSubmitBtn" type="submit"
+                class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-semibold py-2.5 rounded-lg text-sm shadow cursor-pointer">
+                ⬆️ Upload Content & Generate AI Marketing Plan
+              </button>
+            </form>
+          </div>
+
+          <!-- Uploaded Content Gallery -->
+          <div class="bg-white p-6 rounded-xl shadow-sm border">
+            <h3 class="text-base font-bold text-emerald-900 mb-1">📁 Your Uploaded Products & Media</h3>
+            <p class="text-xs text-slate-500 mb-4">Click any uploaded item to view its generated captions and campaign.</p>
+            <div id="uploadedGallery" class="space-y-3 max-h-[460px] overflow-y-auto">
+              <p class="text-sm text-slate-400 italic">No products uploaded yet. Upload your first product on the left!</p>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- TAB 2: AI CAPTIONS & OFFERS -->
+      <section id="sec-ai" class="tab-sec hidden space-y-6">
+        <div id="activeProductBanner" class="bg-emerald-50 border border-emerald-200 p-4 rounded-xl flex items-center gap-4">
+          <p class="text-sm text-emerald-900">Upload a product in Tab 1 to generate customized social media captions and offers.</p>
+        </div>
+        <div class="grid md:grid-cols-2 gap-6">
+          <div class="bg-white p-6 rounded-xl shadow-sm border">
+            <h3 class="text-base font-bold text-emerald-900 mb-3">📱 Generated Social Media Captions</h3>
+            <div id="captionsBox" class="space-y-3 text-sm text-slate-700"></div>
+          </div>
+          <div class="bg-white p-6 rounded-xl shadow-sm border">
+            <h3 class="text-base font-bold text-emerald-900 mb-3">🏷️ Recommended Promotional Offers</h3>
+            <div id="offersBox" class="space-y-3 text-sm text-slate-700"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: CAMPAIGN & AUDIENCE -->
+      <section id="sec-campaign" class="tab-sec hidden space-y-6">
+        <div class="bg-white p-6 rounded-xl shadow-sm border">
+          <h3 class="text-base font-bold text-emerald-900 mb-3">👥 Target Customer Groups</h3>
+          <div id="segmentsBox" class="grid md:grid-cols-3 gap-4 text-sm"></div>
+        </div>
+        <div class="bg-white p-6 rounded-xl shadow-sm border">
+          <h3 class="text-base font-bold text-emerald-900 mb-3">📅 7-Day Marketing Campaign Plan</h3>
+          <div id="campaignBox" class="space-y-2 text-sm"></div>
+        </div>
+      </section>
+
+      <!-- TAB 4: ANALYTICS & TIPS -->
+      <section id="sec-analytics" class="tab-sec hidden space-y-6">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div class="bg-white p-4 rounded-xl border shadow-sm">
+            <p class="text-xs text-slate-500">Campaign Reach</p>
+            <p class="text-2xl font-bold text-emerald-800 mt-1">12,480</p>
+            <p class="text-xs text-emerald-600 mt-1">▲ +28% vs last week</p>
+          </div>
+          <div class="bg-white p-4 rounded-xl border shadow-sm">
+            <p class="text-xs text-slate-500">Promo Link Clicks</p>
+            <p class="text-2xl font-bold text-emerald-800 mt-1">940</p>
+            <p class="text-xs text-emerald-600 mt-1">7.5% CTR</p>
+          </div>
+          <div class="bg-white p-4 rounded-xl border shadow-sm">
+            <p class="text-xs text-slate-500">Coupon Redemptions</p>
+            <p class="text-2xl font-bold text-emerald-800 mt-1">164</p>
+            <p class="text-xs text-emerald-600 mt-1">17.4% conversion</p>
+          </div>
+          <div class="bg-white p-4 rounded-xl border shadow-sm">
+            <p class="text-xs text-slate-500">Estimated ROI</p>
+            <p class="text-2xl font-bold text-emerald-800 mt-1">4.2x</p>
+            <p class="text-xs text-slate-500 mt-1">₹8,400 rev / ₹2,000 spend</p>
+          </div>
+        </div>
+        <div class="bg-emerald-50 border border-emerald-200 p-6 rounded-xl">
+          <h3 class="text-base font-bold text-emerald-900 mb-2">🤖 AI Optimization Suggestions</h3>
+          <ul class="list-disc pl-5 space-y-2 text-sm text-emerald-950">
+            <li><strong>Prioritize Short Reels:</strong> Uploaded product photos converted into 15-sec vertical videos drive 4x higher local engagement.</li>
+            <li><strong>Peak Posting Time:</strong> Publish promotional posts between 1:30 PM – 2:30 PM and 6:30 PM – 8:00 PM for maximum clicks.</li>
+            <li><strong>Follow-Up Discounts:</strong> Share a 10% repeat-order code via WhatsApp to customers who inquire on your first post.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- TAB 5: BUSINESS MODEL -->
+      <section id="sec-business" class="tab-sec hidden bg-white p-6 rounded-xl shadow-sm border space-y-5">
+        <h2 class="text-lg font-bold text-emerald-900">Business Strategy & Market Viability</h2>
+        <div class="grid md:grid-cols-2 gap-4 text-sm">
+          <div class="p-4 bg-slate-50 rounded-lg border">
+            <h4 class="font-bold text-emerald-800 mb-1">1. Target Customers</h4>
+            <p>Local cafés, retail shops, home bakers, salons, and small businesses without agency budgets.</p>
+          </div>
+          <div class="p-4 bg-slate-50 rounded-lg border">
+            <h4 class="font-bold text-emerald-800 mb-1">2. Revenue Model</h4>
+            <p><strong>Free:</strong> 5 uploads/mo • <strong>Starter (₹299/mo):</strong> Unlimited uploads & captions • <strong>Pro (₹799/mo):</strong> Full campaign & analytics suite.</p>
+          </div>
+          <div class="p-4 bg-slate-50 rounded-lg border">
+            <h4 class="font-bold text-emerald-800 mb-1">3. Small Business Benefits</h4>
+            <p>Cuts marketing agency costs by ~90%, saves 5+ hours/week, and turns product photos into ready-to-post campaigns.</p>
+          </div>
+          <div class="p-4 bg-slate-50 rounded-lg border">
+            <h4 class="font-bold text-emerald-800 mb-1">4. Scalability</h4>
+            <p>Expand across Tier-2/Tier-3 cities with regional languages (Hindi, Kannada, Marathi) and WhatsApp/Instagram auto-publishing.</p>
+          </div>
+        </div>
+        <table class="w-full text-xs text-left border">
+          <thead class="bg-emerald-800 text-white">
+            <tr><th class="p-2">Feature</th><th class="p-2">MarketMate AI</th><th class="p-2">Marketing Agency</th><th class="p-2">Generic AI Tools</th></tr>
+          </thead>
+          <tbody class="divide-y">
+            <tr><td class="p-2 font-medium">Monthly Cost</td><td class="p-2 text-emerald-700 font-bold">₹0 – ₹799</td><td class="p-2">₹15,000+</td><td class="p-2">₹1,600+</td></tr>
+            <tr><td class="p-2 font-medium">Product Upload + Campaign Generator</td><td class="p-2 text-emerald-700 font-bold">Built-in</td><td class="p-2">Manual</td><td class="p-2">Separate tools needed</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var currentUser = null;
+
+      function getUsers() {
+        return JSON.parse(localStorage.getItem('mm_users') || '{}');
+      }
+      function saveUsers(users) {
+        localStorage.setItem('mm_users', JSON.stringify(users));
+      }
+
+      function showTab(name) {
+        document.querySelectorAll('.tab-sec').forEach(function (el) { el.classList.add('hidden'); });
+        document.querySelectorAll('.tab-btn').forEach(function (el) {
+          el.classList.remove('bg-emerald-700', 'text-white');
+          el.classList.add('bg-slate-100', 'text-slate-700');
+        });
+        document.getElementById('sec-' + name).classList.remove('hidden');
+        var btn = document.getElementById('tab-' + name);
+        btn.classList.remove('bg-slate-100', 'text-slate-700');
+        btn.classList.add('bg-emerald-700', 'text-white');
+      }
+
+      function enterDashboard(user) {
+        currentUser = user;
+        localStorage.setItem('mm_session', user.email);
+        document.getElementById('authSection').classList.add('hidden');
+        document.getElementById('dashboardSection').classList.remove('hidden');
+        document.getElementById('userHeaderControls').classList.remove('hidden');
+        document.getElementById('welcomeBadge').textContent = '👤 ' + user.bizName + ' (' + user.owner + ')';
+        renderGallery();
+        if (user.uploads && user.uploads.length > 0) {
+          renderPlan(user.uploads[0]);
+        }
+      }
+
+      function renderGallery() {
+        var gallery = document.getElementById('uploadedGallery');
+        if (!currentUser.uploads || currentUser.uploads.length === 0) {
+          gallery.innerHTML = '<p class="text-sm text-slate-400 italic">No products uploaded yet. Upload your first product on the left!</p>';
+          return;
+        }
+        gallery.innerHTML = currentUser.uploads.map(function (item, idx) {
+          return '<div data-idx="' + idx + '" class="upload-card flex gap-3 p-3 border rounded-xl hover:bg-emerald-50 cursor-pointer items-center">' +
+            '<img src="' + item.image + '" class="w-16 h-16 object-cover rounded-lg border flex-shrink-0" />' +
+            '<div class="min-w-0 flex-1">' +
+            '<p class="font-bold text-sm text-emerald-900 truncate">' + item.title + '</p>' +
+            '<p class="text-xs text-slate-500">' + (item.price || 'Standard Offer') + ' • ' + item.date + '</p>' +
+            '<p class="text-xs text-slate-600 truncate mt-0.5">' + item.notes + '</p>' +
+            '</div></div>';
+        }).join('');
+
+        document.querySelectorAll('.upload-card').forEach(function (card) {
+          card.addEventListener('click', function () {
+            var idx = parseInt(card.getAttribute('data-idx'), 10);
+            renderPlan(currentUser.uploads[idx]);
+            showTab('ai');
+          });
+        });
+      }
+
+      function renderPlan(item) {
+        var plan = item.plan;
+        document.getElementById('activeProductBanner').innerHTML =
+          '<img src="' + item.image + '" class="w-16 h-16 object-cover rounded-lg border" />' +
+          '<div><p class="text-xs font-bold uppercase text-emerald-700">Active Campaign Product</p>' +
+          '<h3 class="text-base font-bold text-emerald-950">' + item.title + ' (' + (item.price || 'Special Promo') + ')</h3>' +
+          '<p class="text-xs text-slate-600">' + item.notes + '</p></div>';
+
+        document.getElementById('captionsBox').innerHTML = plan.captions.map(function (c) {
+          return '<div class="p-3 bg-slate-50 rounded-lg border flex flex-col gap-2">' +
+            '<div class="flex justify-between items-center"><span class="text-xs font-bold text-emerald-700">' + c.platform + '</span>' +
+            '<button type="button" class="copy-btn text-xs bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded cursor-pointer">Copy</button></div>' +
+            '<p>' + c.text + '</p></div>';
+        }).join('');
+
+        document.querySelectorAll('.copy-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            if (navigator.clipboard) navigator.clipboard.writeText(btn.parentElement.nextElementSibling.innerText);
+            btn.textContent = 'Copied!';
+          });
+        });
+
+        document.getElementById('offersBox').innerHTML = plan.offers.map(function (o) {
+          return '<div class="p-3 bg-amber-50 rounded-lg border border-amber-200"><p class="font-bold text-amber-900">' + o.title + '</p><p class="text-xs text-slate-700 mt-1">' + o.reason + '</p></div>';
+        }).join('');
+
+        document.getElementById('segmentsBox').innerHTML = plan.segments.map(function (s) {
+          return '<div class="p-4 bg-slate-50 rounded-lg border"><p class="font-bold text-emerald-800">' + s.group + '</p><p class="text-xs text-slate-600 mt-1">' + s.behavior + '</p><p class="text-xs font-semibold text-emerald-700 mt-2">Channel: ' + s.channel + '</p></div>';
+        }).join('');
+
+        document.getElementById('campaignBox').innerHTML = plan.campaign.map(function (step) {
+          return '<div class="p-3 bg-slate-50 rounded-lg border flex justify-between gap-4"><span><strong>' + step.day + ':</strong> ' + step.action + '</span><span class="text-xs text-emerald-700 font-semibold">' + step.goal + '</span></div>';
+        }).join('');
+      }
+
+      // Toggle Register / Login
+      document.getElementById('showRegisterBtn').addEventListener('click', function () {
+        document.getElementById('registerForm').classList.remove('hidden');
+        document.getElementById('loginForm').classList.add('hidden');
+        this.classList.add('bg-emerald-700', 'text-white');
+        document.getElementById('showLoginBtn').classList.remove('bg-emerald-700', 'text-white');
+      });
+
+      document.getElementById('showLoginBtn').addEventListener('click', function () {
+        document.getElementById('loginForm').classList.remove('hidden');
+        document.getElementById('registerForm').classList.add('hidden');
+        this.classList.add('bg-emerald-700', 'text-white');
+        document.getElementById('showRegisterBtn').classList.remove('bg-emerald-700', 'text-white');
+      });
+
+      // Handle Manual Registration
+      document.getElementById('registerForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var email = document.getElementById('regEmail').value.trim().toLowerCase();
+        var users = getUsers();
+        if (users[email]) {
+          document.getElementById('authError').textContent = 'Email already registered. Please switch to Login.';
+          return;
+        }
+        users[email] = {
+          owner: document.getElementById('regOwner').value.trim(),
+          bizName: document.getElementById('regBizName').value.trim(),
+          category: document.getElementById('regCategory').value,
+          email: email,
+          password: document.getElementById('regPassword').value,
+          uploads: []
+        };
+        saveUsers(users);
+        document.getElementById('authError').textContent = '';
+        enterDashboard(users[email]);
+      });
+
+      // Handle Login
+      document.getElementById('loginForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var email = document.getElementById('loginEmail').value.trim().toLowerCase();
+        var pass = document.getElementById('loginPassword').value;
+        var users = getUsers();
+        if (!users[email] || users[email].password !== pass) {
+          document.getElementById('authError').textContent = 'Invalid email or password.';
+          return;
+        }
+        document.getElementById('authError').textContent = '';
+        enterDashboard(users[email]);
+      });
+
+      // Logout
+      document.getElementById('logoutBtn').addEventListener('click', function () {
+        localStorage.removeItem('mm_session');
+        currentUser = null;
+        document.getElementById('dashboardSection').classList.add('hidden');
+        document.getElementById('userHeaderControls').classList.add('hidden');
+        document.getElementById('authSection').classList.remove('hidden');
+      });
+
+      // Handle Product Upload + AI Generation
+      document.getElementById('uploadForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var fileInput = document.getElementById('productImageInput');
+        if (!fileInput.files || !fileInput.files[0]) return;
+
+        var btn = document.getElementById('uploadSubmitBtn');
+        btn.disabled = true;
+        btn.textContent = 'Uploading & Generating Plan...';
+
+        var reader = new FileReader();
+        reader.onload = async function (event) {
+          var imageDataUrl = event.target.result;
+          var title = document.getElementById('prodTitle').value.trim();
+          var price = document.getElementById('prodPrice').value.trim();
+          var budget = document.getElementById('prodBudget').value.trim() || '₹2,000/week';
+          var notes = document.getElementById('prodNotes').value.trim();
+          var apiKey = document.getElementById('apiKeyInput').value.trim();
+
+          var plan = {
+            captions: [
+              { platform: 'Instagram Post & Reel', text: '✨ Freshly launched at ' + currentUser.bizName + '! Introducing ' + title + (price ? ' at ' + price : '') + '. ' + notes + ' #SupportLocal #' + currentUser.bizName.replace(/\s+/g, '') },
+              { platform: 'WhatsApp Broadcast', text: 'Hello from ' + currentUser.bizName + '! 👋 Check out our ' + title + '. ' + notes + ' Reply to this message to reserve yours today!' },
+              { platform: 'Google Business Promo', text: 'Now available at ' + currentUser.bizName + ': ' + title + '. Visit us this week and grab our special offer!' }
+            ],
+            offers: [
+              { title: 'Launch Weekend Combo Deal', reason: 'Drives immediate urgency around ' + title + ' for local followers.' },
+              { title: 'Refer-a-Friend 15% Cashback', reason: 'Encourages existing buyers to share your uploaded product photo in local groups.' },
+              { title: 'Early-Bird Pre-Order Bonus', reason: 'Helps ' + currentUser.bizName + ' lock in orders ahead of peak hours.' }
+            ],
+            segments: [
+              { group: 'Local Young Adults (18–28)', behavior: 'Discovers new products via Instagram Stories & Reels.', channel: 'Instagram Reels' },
+              { group: 'Busy Working Professionals', behavior: 'Prefers fast WhatsApp ordering and clear combo pricing.', channel: 'WhatsApp Broadcast' },
+              { group: 'Neighborhood Families', behavior: 'Looks for weekend value deals and trusted local shops.', channel: 'Google Business & Flyers' }
+            ],
+            campaign: [
+              { day: 'Day 1–2', action: 'Post your uploaded ' + title + ' photo on Instagram & WhatsApp Status with the launch caption.', goal: 'Awareness' },
+              { day: 'Day 3–4', action: 'Send the pre-order / combo offer to past customers and local community groups.', goal: 'Engagement' },
+              { day: 'Day 5–7', action: 'Boost top post with ' + budget + ' and track inquiries & redemptions.', goal: 'Sales' }
+            ]
+          };
+
+          if (apiKey) {
+            try {
+              var prompt = 'Create a JSON marketing plan for "' + currentUser.bizName + '" (' + currentUser.category + ') promoting "' + title + '" (' + price + '), budget "' + budget + '", goal: "' + notes + '". Return ONLY valid JSON with keys: captions (3 {platform, text}), offers (3 {title, reason}), segments (3 {group, behavior, channel}), campaign (3 {day, action, goal}).';
+              var res = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + apiKey, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+              });
+              var json = await res.json();
+              var rawText = json.candidates[0].content.parts[0].text.replace(/```json|```/g, '').trim();
+              plan = JSON.parse(rawText);
+            } catch (err) { /* fallback plan used automatically */ }
+          }
+
+          var newUpload = {
+            title: title,
+            price: price,
+            budget: budget,
+            notes: notes,
+            image: imageDataUrl,
+            date: new Date().toLocaleDateString(),
+            plan: plan
+          };
+
+          var users = getUsers();
+          users[currentUser.email].uploads.unshift(newUpload);
+          saveUsers(users);
+          currentUser = users[currentUser.email];
+
+          document.getElementById('uploadForm').reset();
+          btn.disabled = false;
+          btn.textContent = '⬆️ Upload Content & Generate AI Marketing Plan';
+          renderGallery();
+          renderPlan(newUpload);
+          showTab('ai');
+        };
+        reader.readAsDataURL(fileInput.files[0]);
+      });
+
+      document.querySelectorAll('.tab-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () { showTab(btn.getAttribute('data-tab')); });
+      });
+      document.getElementById('printBtn').addEventListener('click', function () { window.print(); });
+
+      // Auto-login if session exists
+      var savedSession = localStorage.getItem('mm_session');
+      var allUsers = getUsers();
+      if (savedSession && allUsers[savedSession]) {
+        enterDashboard(allUsers[savedSession]);
+      }
+    })();
+  </script>
+</body>
+</html>
