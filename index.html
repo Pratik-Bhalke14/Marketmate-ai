@@ -516,7 +516,7 @@
           renderGallery();
           renderPlan(newUpload);
           showTab('ai');
-      };
+      });
 
       document.querySelectorAll('.tab-btn').forEach(function (btn) {
         btn.addEventListener('click', function () { showTab(btn.getAttribute('data-tab')); });
