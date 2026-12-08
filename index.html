@@ -297,12 +297,11 @@
       var DEMO_EMAIL = 'demo@marketmate.ai';
       var DEMO_PASS = 'demo1234';
 
-      // Save the 4 food images in your repo under ./assets/ so they reload reliably across sessions
-      var RELOAD_DEMO_IMAGES = {
-        gobi: './assets/gobi-manchurian.jpg',
-        momos: './assets/momos.jpg',
-        fries: './assets/french-fries.jpg',
-        choco: './assets/choco-chips.jpg'
+      var REAL_DEMO_IMAGES = {
+        gobi: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=320&q=75',
+        momos: 'https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=320&q=75',
+        fries: 'https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=320&q=75',
+        choco: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=320&q=75'
       };
 
       function fallbackThumb(label) {
@@ -368,6 +367,7 @@
         var bizName = 'Cafe and Resturant';
         var today = new Date().toLocaleDateString();
 
+        // Always refresh demo profile so updated items/images appear cleanly
         users[DEMO_EMAIL] = {
           owner: 'Rajesh',
           bizName: bizName,
@@ -380,8 +380,8 @@
               price: 'Rs:220',
               budget: 'Rs:10000-12000',
               notes: 'Come visit us if you want to try Desi Manchurian',
-              image: RELOAD_DEMO_IMAGES.gobi,
-              images: [RELOAD_DEMO_IMAGES.gobi],
+              image: REAL_DEMO_IMAGES.gobi,
+              images: [REAL_DEMO_IMAGES.gobi],
               fallback: fallbackThumb('Gobi Manchurian'),
               date: today,
               plan: buildSamplePlan(bizName, 'Gobi Manchurian', 'Rs:220', 'Rs:10000-12000', 'Come visit us if you want to try Desi Manchurian')
@@ -391,8 +391,8 @@
               price: '160',
               budget: '8000-10000',
               notes: 'Best momos in the city',
-              image: RELOAD_DEMO_IMAGES.momos,
-              images: [RELOAD_DEMO_IMAGES.momos],
+              image: REAL_DEMO_IMAGES.momos,
+              images: [REAL_DEMO_IMAGES.momos],
               fallback: fallbackThumb('Momos'),
               date: today,
               plan: buildSamplePlan(bizName, 'Momos', '160', '8000-10000', 'Best momos in the city')
@@ -402,8 +402,8 @@
               price: 'Rs:120',
               budget: 'Rs:4500-6000',
               notes: 'crispy and fine French fries',
-              image: RELOAD_DEMO_IMAGES.fries,
-              images: [RELOAD_DEMO_IMAGES.fries],
+              image: REAL_DEMO_IMAGES.fries,
+              images: [REAL_DEMO_IMAGES.fries],
               fallback: fallbackThumb('French Fries'),
               date: today,
               plan: buildSamplePlan(bizName, 'French Fries', 'Rs:120', 'Rs:4500-6000', 'crispy and fine French fries')
@@ -413,8 +413,8 @@
               price: 'Rs:80',
               budget: 'Rs:1500-3000',
               notes: 'Come visit us for delicious treat',
-              image: RELOAD_DEMO_IMAGES.choco,
-              images: [RELOAD_DEMO_IMAGES.choco],
+              image: REAL_DEMO_IMAGES.choco,
+              images: [REAL_DEMO_IMAGES.choco],
               fallback: fallbackThumb('Choco Chips'),
               date: today,
               plan: buildSamplePlan(bizName, 'Belgium Choco Chips', 'Rs:80', 'Rs:1500-3000', 'Come visit us for delicious treat')
