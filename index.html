@@ -27,30 +27,59 @@
     </div>
   </header>
 
-  <!-- VIEW 1: MANUAL USER REGISTRATION & LOGIN SCREEN -->
+  <!-- VIEW 1: REGISTRATION & LOGIN SCREEN -->
   <section id="authSection" class="max-w-md mx-auto mt-10 bg-white p-8 rounded-2xl shadow-md border">
     <div class="flex gap-2 mb-6 bg-slate-100 p-1 rounded-lg">
-      <button id="showRegisterBtn" type="button" class="w-1/2 py-2 text-sm font-semibold rounded-md bg-emerald-700 text-white cursor-pointer">
-        Register Business
-      </button>
-      <button id="showLoginBtn" type="button" class="w-1/2 py-2 text-sm font-semibold rounded-md text-slate-600 cursor-pointer">
+      <button id="showLoginBtn" type="button" class="w-1/2 py-2 text-sm font-semibold rounded-md bg-emerald-700 text-white cursor-pointer">
         Login
+      </button>
+      <button id="showRegisterBtn" type="button" class="w-1/2 py-2 text-sm font-semibold rounded-md text-slate-600 cursor-pointer">
+        Register Business
       </button>
     </div>
 
+    <!-- Login Form (Default Active for Instant Demo Access) -->
+    <form id="loginForm" class="space-y-4">
+      <h2 class="text-lg font-bold text-emerald-900">Welcome Back</h2>
+
+      <!-- Pre-seeded Demo Credentials Box -->
+      <div class="bg-emerald-50 border border-emerald-200 rounded-lg p-3 text-xs text-emerald-950 flex items-center justify-between gap-2">
+        <div>
+          <p class="font-bold text-emerald-900">Pre-Seeded Demo Account</p>
+          <p class="mt-0.5">Email: <code class="font-mono bg-white px-1.5 py-0.5 rounded border">demo@marketmate.ai</code></p>
+          <p class="mt-0.5">Password: <code class="font-mono bg-white px-1.5 py-0.5 rounded border">demo1234</code></p>
+        </div>
+        <button id="fillDemoBtn" type="button" class="bg-emerald-700 hover:bg-emerald-800 text-white font-semibold px-3 py-1.5 rounded-md whitespace-nowrap cursor-pointer">
+          Fill Demo
+        </button>
+      </div>
+
+      <div>
+        <label for="loginEmail" class="block text-xs font-semibold text-slate-600 mb-1">Email Address</label>
+        <input id="loginEmail" type="email" required placeholder="demo@marketmate.ai" class="w-full border rounded-lg p-2.5 text-sm" />
+      </div>
+      <div>
+        <label for="loginPassword" class="block text-xs font-semibold text-slate-600 mb-1">Password</label>
+        <input id="loginPassword" type="password" required placeholder="••••••••" class="w-full border rounded-lg p-2.5 text-sm" />
+      </div>
+      <button type="submit" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-semibold py-2.5 rounded-lg text-sm shadow cursor-pointer">
+        Login to Dashboard
+      </button>
+    </form>
+
     <!-- Register Form -->
-    <form id="registerForm" class="space-y-4">
+    <form id="registerForm" class="hidden space-y-4">
       <h2 class="text-lg font-bold text-emerald-900">Create Your Business Account</h2>
       <div>
-        <label class="block text-xs font-semibold text-slate-600 mb-1">Owner Full Name *</label>
+        <label for="regOwner" class="block text-xs font-semibold text-slate-600 mb-1">Owner Full Name *</label>
         <input id="regOwner" type="text" required placeholder="e.g., Rahul Sharma" class="w-full border rounded-lg p-2.5 text-sm" />
       </div>
       <div>
-        <label class="block text-xs font-semibold text-slate-600 mb-1">Business Name *</label>
-        <input id="regBizName" type="text" required placeholder="e.g., Aroma Coffee House" class="w-full border rounded-lg p-2.5 text-sm" />
+        <label for="regBizName" class="block text-xs font-semibold text-slate-600 mb-1">Business Name *</label>
+        <input id="regBizName" type="text" required placeholder="e.g., Cafe and Resturant" class="w-full border rounded-lg p-2.5 text-sm" />
       </div>
       <div>
-        <label class="block text-xs font-semibold text-slate-600 mb-1">Business Category *</label>
+        <label for="regCategory" class="block text-xs font-semibold text-slate-600 mb-1">Business Category *</label>
         <select id="regCategory" class="w-full border rounded-lg p-2.5 text-sm">
           <option value="Café / Restaurant">Café / Restaurant</option>
           <option value="Local Retail Shop">Local Retail Shop</option>
@@ -60,31 +89,15 @@
         </select>
       </div>
       <div>
-        <label class="block text-xs font-semibold text-slate-600 mb-1">Email Address *</label>
+        <label for="regEmail" class="block text-xs font-semibold text-slate-600 mb-1">Email Address *</label>
         <input id="regEmail" type="email" required placeholder="owner@business.com" class="w-full border rounded-lg p-2.5 text-sm" />
       </div>
       <div>
-        <label class="block text-xs font-semibold text-slate-600 mb-1">Create Password *</label>
+        <label for="regPassword" class="block text-xs font-semibold text-slate-600 mb-1">Create Password *</label>
         <input id="regPassword" type="password" required placeholder="••••••••" class="w-full border rounded-lg p-2.5 text-sm" />
       </div>
       <button type="submit" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-semibold py-2.5 rounded-lg text-sm shadow cursor-pointer">
         Create Account &amp; Enter Dashboard
-      </button>
-    </form>
-
-    <!-- Login Form -->
-    <form id="loginForm" class="hidden space-y-4">
-      <h2 class="text-lg font-bold text-emerald-900">Welcome Back</h2>
-      <div>
-        <label class="block text-xs font-semibold text-slate-600 mb-1">Email Address</label>
-        <input id="loginEmail" type="email" required placeholder="owner@business.com" class="w-full border rounded-lg p-2.5 text-sm" />
-      </div>
-      <div>
-        <label class="block text-xs font-semibold text-slate-600 mb-1">Password</label>
-        <input id="loginPassword" type="password" required placeholder="••••••••" class="w-full border rounded-lg p-2.5 text-sm" />
-      </div>
-      <button type="submit" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-semibold py-2.5 rounded-lg text-sm shadow cursor-pointer">
-        Login to Dashboard
       </button>
     </form>
 
@@ -95,7 +108,7 @@
   <div id="dashboardSection" class="hidden">
 
     <!-- Navigation Tabs -->
-    <nav class="bg-white border-b sticky top-0 z-10">
+    <nav class="bg-white border-b sticky top-0 z-10" aria-label="Dashboard sections">
       <div class="max-w-6xl mx-auto px-4 flex gap-2 overflow-x-auto py-2.5 text-sm font-medium">
         <button type="button" data-tab="upload" id="tab-upload" class="tab-btn bg-emerald-700 text-white px-4 py-2 rounded-lg cursor-pointer">1. Upload Product &amp; Content</button>
         <button type="button" data-tab="ai" id="tab-ai" class="tab-btn bg-slate-100 text-slate-700 px-4 py-2 rounded-lg cursor-pointer">2. AI Captions &amp; Offers</button>
@@ -118,31 +131,31 @@
 
             <form id="uploadForm" class="space-y-4">
               <div>
-                <label class="block text-xs font-semibold text-slate-600 mb-1">Upload Product / Promo Image(s) *</label>
+                <label for="productImageInput" class="block text-xs font-semibold text-slate-600 mb-1">Upload Product / Promo Image(s) *</label>
                 <input id="productImageInput" type="file" accept="image/*" multiple required
                   class="w-full text-xs border rounded-lg p-2 file:mr-3 file:py-1.5 file:px-3 file:rounded file:border-0 file:bg-emerald-100 file:text-emerald-800 file:font-semibold" />
               </div>
               <div>
-                <label class="block text-xs font-semibold text-slate-600 mb-1">Product / Service Name *</label>
+                <label for="prodTitle" class="block text-xs font-semibold text-slate-600 mb-1">Product / Service Name *</label>
                 <input id="prodTitle" type="text" required placeholder="e.g., Belgian Chocolate Truffle Cake" class="w-full border rounded-lg p-2.5 text-sm" />
               </div>
               <div class="grid grid-cols-2 gap-3">
                 <div>
-                  <label class="block text-xs font-semibold text-slate-600 mb-1">Price / Offer</label>
+                  <label for="prodPrice" class="block text-xs font-semibold text-slate-600 mb-1">Price / Offer</label>
                   <input id="prodPrice" type="text" placeholder="e.g., ₹499 (15% Off)" class="w-full border rounded-lg p-2.5 text-sm" />
                 </div>
                 <div>
-                  <label class="block text-xs font-semibold text-slate-600 mb-1">Marketing Budget</label>
+                  <label for="prodBudget" class="block text-xs font-semibold text-slate-600 mb-1">Marketing Budget</label>
                   <input id="prodBudget" type="text" placeholder="e.g., ₹2,000 / week" class="w-full border rounded-lg p-2.5 text-sm" />
                 </div>
               </div>
               <div>
-                <label class="block text-xs font-semibold text-slate-600 mb-1">Your Custom Notes / Marketing Goal *</label>
+                <label for="prodNotes" class="block text-xs font-semibold text-slate-600 mb-1">Your Custom Notes / Marketing Goal *</label>
                 <textarea id="prodNotes" rows="2" required placeholder="e.g., Promote weekend pre-orders for birthday celebrations in our area"
                   class="w-full border rounded-lg p-2.5 text-sm"></textarea>
               </div>
               <div>
-                <label class="block text-xs font-semibold text-slate-600 mb-1">Optional: Gemini API Key (for live AI generation)</label>
+                <label for="apiKeyInput" class="block text-xs font-semibold text-slate-600 mb-1">Optional: Gemini API Key (for live AI generation)</label>
                 <input id="apiKeyInput" type="password" placeholder="AIza..." class="w-full border rounded-lg p-2 text-xs" />
               </div>
               <p id="uploadStatus" class="text-xs text-amber-700 hidden"></p>
@@ -230,7 +243,10 @@
 
       <!-- TAB 5: BUSINESS MODEL -->
       <section id="sec-business" class="tab-sec hidden bg-white p-6 rounded-xl shadow-sm border space-y-5">
-        <h2 class="text-lg font-bold text-emerald-900">Business Strategy &amp; Market Viability</h2>
+        <div>
+          <h2 class="text-lg font-bold text-emerald-900">Business Strategy &amp; Market Viability</h2>
+          <p id="bizCategoryFocus" class="text-xs text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-lg px-3 py-2 mt-2"></p>
+        </div>
         <div class="grid md:grid-cols-2 gap-4 text-sm">
           <div class="p-4 bg-slate-50 rounded-lg border">
             <h4 class="font-bold text-emerald-800 mb-1">1. Target Customers</h4>
@@ -266,6 +282,25 @@
   <script>
     (function () {
       var currentUser = null;
+      var DEMO_EMAIL = 'demo@marketmate.ai';
+      var DEMO_PASS = 'demo1234';
+
+      function makeThumb(label, bgHex, accentHex) {
+        return 'data:image/svg+xml;utf8,' + encodeURIComponent(
+          '<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200">' +
+          '<rect width="200" height="200" fill="' + bgHex + '"/>' +
+          '<circle cx="100" cy="78" r="38" fill="' + accentHex + '"/>' +
+          '<text x="100" y="146" font-family="sans-serif" font-size="16" font-weight="bold" fill="#ffffff" text-anchor="middle">' + label + '</text>' +
+          '</svg>'
+        );
+      }
+
+      var DEMO_IMAGES = {
+        gobi: makeThumb('Gobi Manchurian', '#7f1d1d', '#f97316'),
+        momos: makeThumb('Momos', '#78350f', '#fbbf24'),
+        fries: makeThumb('French Fries', '#854d0e', '#facc15'),
+        choco: makeThumb('Choco Chips', '#31102f', '#ec4899')
+      };
 
       function escapeHtml(str) {
         return String(str || '').replace(/[&<>"']/g, function (ch) {
@@ -289,6 +324,89 @@
 
       function saveUsers(users) {
         localStorage.setItem('mm_users', JSON.stringify(users));
+      }
+
+      function buildSamplePlan(bizName, title, price, budget, notes) {
+        return {
+          captions: [
+            { platform: 'Instagram Post & Reel', text: '✨ Freshly launched at ' + bizName + '! Introducing ' + title + (price ? ' at ' + price : '') + '. ' + notes + ' #SupportLocal #' + bizName.replace(/\s+/g, '') },
+            { platform: 'WhatsApp Broadcast', text: 'Hello from ' + bizName + '! 👋 Check out our ' + title + '. ' + notes + ' Reply to this message to reserve yours today!' },
+            { platform: 'Google Business Promo', text: 'Now available at ' + bizName + ': ' + title + '. Visit us this week and grab our special offer!' }
+          ],
+          offers: [
+            { title: 'Launch Weekend Combo Deal', reason: 'Drives immediate urgency around ' + title + ' for local followers.' },
+            { title: 'Refer-a-Friend 15% Cashback', reason: 'Encourages existing buyers to share your uploaded product photo in local groups.' },
+            { title: 'Early-Bird Pre-Order Bonus', reason: 'Helps ' + bizName + ' lock in orders ahead of peak hours.' }
+          ],
+          segments: [
+            { group: 'Local Young Adults (18–28)', behavior: 'Discovers new products via Instagram Stories & Reels.', channel: 'Instagram Reels' },
+            { group: 'Busy Working Professionals', behavior: 'Prefers fast WhatsApp ordering and clear combo pricing.', channel: 'WhatsApp Broadcast' },
+            { group: 'Neighborhood Families', behavior: 'Looks for weekend value deals and trusted local shops.', channel: 'Google Business & Flyers' }
+          ],
+          campaign: [
+            { day: 'Day 1–2', action: 'Post your uploaded ' + title + ' photo on Instagram & WhatsApp Status with the launch caption.', goal: 'Awareness' },
+            { day: 'Day 3–4', action: 'Send the pre-order / combo offer to past customers and local community groups.', goal: 'Engagement' },
+            { day: 'Day 5–7', action: 'Boost top post with ' + budget + ' and track inquiries & redemptions.', goal: 'Sales' }
+          ]
+        };
+      }
+
+      function seedDemoUser() {
+        var users = getUsers();
+        if (!users[DEMO_EMAIL]) {
+          var bizName = 'Cafe and Resturant';
+          var today = new Date().toLocaleDateString();
+          users[DEMO_EMAIL] = {
+            owner: 'Rajesh (Demo)',
+            bizName: bizName,
+            category: 'Café / Restaurant',
+            email: DEMO_EMAIL,
+            password: DEMO_PASS,
+            uploads: [
+              {
+                title: 'Gobi Manchurian',
+                price: 'Rs:220',
+                budget: 'Rs:10000-12000',
+                notes: 'Come visit us if you want to try Desi Manchurian',
+                image: DEMO_IMAGES.gobi,
+                images: [DEMO_IMAGES.gobi],
+                date: today,
+                plan: buildSamplePlan(bizName, 'Gobi Manchurian', 'Rs:220', 'Rs:10000-12000', 'Come visit us if you want to try Desi Manchurian')
+              },
+              {
+                title: 'Momos',
+                price: '160',
+                budget: '8000-10000',
+                notes: 'Best momos in the city',
+                image: DEMO_IMAGES.momos,
+                images: [DEMO_IMAGES.momos],
+                date: today,
+                plan: buildSamplePlan(bizName, 'Momos', '160', '8000-10000', 'Best momos in the city')
+              },
+              {
+                title: 'French Fries',
+                price: 'Rs:120',
+                budget: 'Rs:4500-6000',
+                notes: 'crispy and fine French fries',
+                image: DEMO_IMAGES.fries,
+                images: [DEMO_IMAGES.fries],
+                date: today,
+                plan: buildSamplePlan(bizName, 'French Fries', 'Rs:120', 'Rs:4500-6000', 'crispy and fine French fries')
+              },
+              {
+                title: 'Belgium Choco Chips',
+                price: 'Rs:80',
+                budget: 'Rs:1500-3000',
+                notes: 'Come visit us for delicious treat',
+                image: DEMO_IMAGES.choco,
+                images: [DEMO_IMAGES.choco],
+                date: today,
+                plan: buildSamplePlan(bizName, 'Belgium Choco Chips', 'Rs:80', 'Rs:1500-3000', 'Come visit us for delicious treat')
+              }
+            ]
+          };
+          saveUsers(users);
+        }
       }
 
       function compressImageFile(file, maxSide, quality) {
@@ -344,6 +462,8 @@
         document.getElementById('dashboardSection').classList.remove('hidden');
         document.getElementById('userHeaderControls').classList.remove('hidden');
         document.getElementById('welcomeBadge').textContent = '👤 ' + user.bizName + ' (' + user.owner + ')';
+        document.getElementById('bizCategoryFocus').textContent =
+          'Primary Focus for ' + user.category + ': Fast local social posts, WhatsApp promos, and repeat-customer offers without agency overhead.';
         renderGallery();
         if (user.uploads && user.uploads.length > 0) {
           renderPlan(user.uploads[0]);
@@ -433,7 +553,17 @@
         }).join('');
       }
 
-      // Toggle Register / Login
+      // Toggle Login / Register
+      document.getElementById('showLoginBtn').addEventListener('click', function () {
+        document.getElementById('loginForm').classList.remove('hidden');
+        document.getElementById('registerForm').classList.add('hidden');
+        this.classList.add('bg-emerald-700', 'text-white');
+        this.classList.remove('text-slate-600');
+        var regBtn = document.getElementById('showRegisterBtn');
+        regBtn.classList.remove('bg-emerald-700', 'text-white');
+        regBtn.classList.add('text-slate-600');
+      });
+
       document.getElementById('showRegisterBtn').addEventListener('click', function () {
         document.getElementById('registerForm').classList.remove('hidden');
         document.getElementById('loginForm').classList.add('hidden');
@@ -444,14 +574,11 @@
         loginBtn.classList.add('text-slate-600');
       });
 
-      document.getElementById('showLoginBtn').addEventListener('click', function () {
-        document.getElementById('loginForm').classList.remove('hidden');
-        document.getElementById('registerForm').classList.add('hidden');
-        this.classList.add('bg-emerald-700', 'text-white');
-        this.classList.remove('text-slate-600');
-        var regBtn = document.getElementById('showRegisterBtn');
-        regBtn.classList.remove('bg-emerald-700', 'text-white');
-        regBtn.classList.add('text-slate-600');
+      // Fill Demo Credentials Button
+      document.getElementById('fillDemoBtn').addEventListener('click', function () {
+        document.getElementById('loginEmail').value = DEMO_EMAIL;
+        document.getElementById('loginPassword').value = DEMO_PASS;
+        document.getElementById('authError').textContent = '';
       });
 
       // Handle Manual Registration
@@ -526,28 +653,7 @@
           var notes = document.getElementById('prodNotes').value.trim();
           var apiKey = document.getElementById('apiKeyInput').value.trim();
 
-          var plan = {
-            captions: [
-              { platform: 'Instagram Post & Reel', text: '✨ Freshly launched at ' + currentUser.bizName + '! Introducing ' + title + (price ? ' at ' + price : '') + '. ' + notes + ' #SupportLocal #' + currentUser.bizName.replace(/\s+/g, '') },
-              { platform: 'WhatsApp Broadcast', text: 'Hello from ' + currentUser.bizName + '! 👋 Check out our ' + title + '. ' + notes + ' Reply to this message to reserve yours today!' },
-              { platform: 'Google Business Promo', text: 'Now available at ' + currentUser.bizName + ': ' + title + '. Visit us this week and grab our special offer!' }
-            ],
-            offers: [
-              { title: 'Launch Weekend Combo Deal', reason: 'Drives immediate urgency around ' + title + ' for local followers.' },
-              { title: 'Refer-a-Friend 15% Cashback', reason: 'Encourages existing buyers to share your uploaded product photo in local groups.' },
-              { title: 'Early-Bird Pre-Order Bonus', reason: 'Helps ' + currentUser.bizName + ' lock in orders ahead of peak hours.' }
-            ],
-            segments: [
-              { group: 'Local Young Adults (18–28)', behavior: 'Discovers new products via Instagram Stories & Reels.', channel: 'Instagram Reels' },
-              { group: 'Busy Working Professionals', behavior: 'Prefers fast WhatsApp ordering and clear combo pricing.', channel: 'WhatsApp Broadcast' },
-              { group: 'Neighborhood Families', behavior: 'Looks for weekend value deals and trusted local shops.', channel: 'Google Business & Flyers' }
-            ],
-            campaign: [
-              { day: 'Day 1–2', action: 'Post your uploaded ' + title + ' photo on Instagram & WhatsApp Status with the launch caption.', goal: 'Awareness' },
-              { day: 'Day 3–4', action: 'Send the pre-order / combo offer to past customers and local community groups.', goal: 'Engagement' },
-              { day: 'Day 5–7', action: 'Boost top post with ' + budget + ' and track inquiries & redemptions.', goal: 'Sales' }
-            ]
-          };
+          var plan = buildSamplePlan(currentUser.bizName, title, price, budget, notes);
 
           if (apiKey) {
             try {
@@ -606,7 +712,8 @@
       });
       document.getElementById('printBtn').addEventListener('click', function () { window.print(); });
 
-      // Auto-login if session exists
+      // Seed demo account & auto-login if session exists
+      seedDemoUser();
       var savedSession = localStorage.getItem('mm_session');
       var allUsers = getUsers();
       if (savedSession && allUsers[savedSession]) {
